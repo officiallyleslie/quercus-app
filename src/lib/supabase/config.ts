@@ -1,11 +1,8 @@
 /**
  * Central place to read Supabase configuration from the environment.
  *
- * Quercus is architected for a future Supabase integration (authentication,
- * database, user profiles, journaling data, numerology and natal chart data).
- * The `@supabase/supabase-js` client is intentionally NOT installed yet — when
- * the integration lands, add the dependency and instantiate the client inside
- * `client.ts` / `server.ts` using the values exposed here.
+ * Quercus uses these public values to create browser and server Supabase
+ * clients for authentication and database access.
  */
 
 export const supabaseConfig = {
