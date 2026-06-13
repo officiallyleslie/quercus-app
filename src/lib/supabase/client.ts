@@ -1,22 +1,18 @@
+"use client";
+
+import { createBrowserClient } from "@supabase/ssr";
 import { isSupabaseConfigured, supabaseConfig } from "./config";
 
 /**
- * Browser-side Supabase access point (placeholder).
+ * Browser-side Supabase access point.
  *
- * When the Supabase integration is added:
- *   1. `npm install @supabase/supabase-js @supabase/ssr`
- *   2. Replace the body below with `createBrowserClient(...)`.
- *
- * Until then this returns `null` so UI can branch on availability without
- * crashing during local development.
+ * Returns `null` when public Supabase env vars are missing so local development
+ * can still render non-Supabase UI.
  */
-export function getSupabaseBrowserClient(): null {
+export function getSupabaseBrowserClient() {
   if (!isSupabaseConfigured) {
     return null;
   }
 
-  // Placeholder: a real client will be created here once the dependency is added.
-  // return createBrowserClient(supabaseConfig.url, supabaseConfig.anonKey);
-  void supabaseConfig;
-  return null;
+  return createBrowserClient(supabaseConfig.url, supabaseConfig.anonKey);
 }
