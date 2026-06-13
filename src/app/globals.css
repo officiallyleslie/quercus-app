@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-quercus-black text-quercus-cream font-sans antialiased;
+    background-image:
+      radial-gradient(60% 50% at 50% -10%, rgba(201, 162, 39, 0.06), transparent 70%),
+      linear-gradient(180deg, #0b0a09 0%, #100d0a 100%);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif tracking-tight;
+  }
+
+  /* Custom selection + scrollbar for the premium feel */
+  ::selection {
+    background: rgba(201, 162, 39, 0.3);
+    color: #ede6d6;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #4a3a28 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #4a3a28;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .text-gold-gradient {
+    @apply bg-gold-gradient bg-clip-text text-transparent;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-quercus-brown-light/30 bg-quercus-charcoal/70 backdrop-blur-sm;
+  }
+
+  .surface-hover {
+    @apply transition-colors duration-300 hover:border-quercus-gold/40 hover:bg-quercus-charcoal-light/70;
+  }
+}
